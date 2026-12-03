@@ -24,8 +24,8 @@ The description is the only always-on text, so it carries the trigger words: thi
 ## Body and reference shape
 
 - **`SKILL.md`**: `# <name>: <title>`, a one-line scope, a `Deterministic backstop:` line, `## Rules` (bullets with a bold lead and an inline source link), a `## Read the reference` table (`| The task involves | Read |`), and `## Sources`. Keep the body under 1,500 words.
-- **Reference file**: no frontmatter. `# Title`, a `Read when:` line, a backstop line, `## Contents` past 100 lines, `## Rules` as bullets with a bold lead and an inline link, short SQL examples, an optional `## Newer in PostgreSQL 19 (hints)`, and `## Sources` with a "(checked YYYY-MM-DD)" mark on each entry. Keep it under 200 lines; split it before then.
-- **Version annotations.** The floor is PostgreSQL 18, so PG 18 forms are written flat, with no fallback for older servers. A "(PG 15)" annotation is provenance. A PostgreSQL 19 feature appears only under `## Newer in PostgreSQL 19 (hints)` until 19 is released.
+- **Reference file**: no frontmatter. `# Title`, a `Read when:` line, a backstop line, `## Contents` past 100 lines, `## Rules` as bullets with a bold lead and an inline link, short SQL examples, an optional `## Needs PostgreSQL 19`, and `## Sources` with a "(checked YYYY-MM-DD)" mark on each entry. Keep it under 200 lines; split it before then.
+- **Version annotations.** The floor is PostgreSQL 18, so PG 18 forms are written flat, with no fallback for older servers. A "(PG 15)" annotation is provenance. A PostgreSQL 19 feature appears only under `## Needs PostgreSQL 19`, so it is never suggested to a project on 18.
 - **Style.** Plain English, imperative, short sentences, no second person, no em dashes. SQL keywords uppercase in examples; identifiers lowercase `snake_case`.
 
 ## The rule test
@@ -86,8 +86,8 @@ Each reference's `## Sources` lists the manual chapters it rests on; those pages
 
 | Source | Revision read | Checked |
 |---|---|---|
-| PostgreSQL release status | 18.6 current (2026-08-13); 19 RC 1 (2026-10-15) | 2026-10-27 |
-| PostgreSQL 19 release notes | "as of 2026-10-09" snapshot | 2026-10-27 |
+| PostgreSQL release status | 19.0 (2026-11-19); 18.7 (2026-11-12) | 2026-12-03 |
+| PostgreSQL 19 release notes | final, 19.0 released 2026-11-19 | 2026-12-03 |
 | PostgreSQL 18 manual | 18.6; examples run on a `postgres:18` (18.6) container | 2026-10-27 |
 | pgx | v5.11.0 (run with Go 1.27.3) | 2026-10-27 |
 | PHP PDO | PHP 8.4.27 with `pdo_pgsql` | 2026-10-27 |
@@ -97,7 +97,7 @@ Each reference's `## Sources` lists the manual chapters it rests on; those pages
 
 **Procedure**
 
-1. Confirm the current *released* major version. A release candidate is not a floor: its features go in `## Newer in PostgreSQL N (hints)` sections, labelled.
+1. Confirm the current *released* major version. A release candidate is not a floor: its features go in `## Newer in PostgreSQL N (hints)` sections. A released major above the floor goes in `## Needs PostgreSQL N` sections.
 2. Read the newest release notes, including the migration section, and diff each skill against them. The usual miss is a feature that landed after a skill was written, or a behaviour change in the migration section.
 3. For each reference, re-open the pages in its `## Sources`, confirm each rule still matches, and update the checked date.
 4. Re-check squawk rule ids and configuration keys. Update `references/squawk.toml` and the `/pgsql-lint-setup` block together; the validator fails if they differ. Never hard-code a squawk version in a rule; record it in `## Sources`.

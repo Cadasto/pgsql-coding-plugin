@@ -59,15 +59,15 @@ WHERE a.id = u.id
 RETURNING a.id, old.balance, new.balance;
 ```
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-PostgreSQL 19 is a release candidate. These are hints, not rules ([release notes](https://www.postgresql.org/docs/19/release-19.html)).
+PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
-- `INSERT ... ON CONFLICT DO SELECT ... RETURNING` returns the conflicting rows, optionally locked with `FOR UPDATE` or `FOR SHARE`. It removes the second statement a "get or create" needs today.
+- `INSERT ... ON CONFLICT DO SELECT ... RETURNING` returns the conflicting rows, optionally locked with `FOR UPDATE` or `FOR SHARE`. It removes the second statement a "get or create" needs on 18.
 
 ## Sources
 
 - PostgreSQL 18 manual (checked 2026-10-27): [INSERT](https://www.postgresql.org/docs/18/sql-insert.html), [MERGE](https://www.postgresql.org/docs/18/sql-merge.html), [merge support functions](https://www.postgresql.org/docs/18/functions-merge-support.html), [UPDATE](https://www.postgresql.org/docs/18/sql-update.html), [row and array comparisons](https://www.postgresql.org/docs/18/functions-comparisons.html), [returning data from modified rows](https://www.postgresql.org/docs/18/dml-returning.html), [transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html), [array functions](https://www.postgresql.org/docs/18/functions-array.html), [table expressions](https://www.postgresql.org/docs/18/queries-table-expressions.html), [error codes](https://www.postgresql.org/docs/18/errcodes-appendix.html)
 - pgx v5 (v5.11.0): <https://pkg.go.dev/github.com/jackc/pgx/v5> (checked 2026-10-27)
 - PHP manual, `Pdo\Pgsql`: <https://www.php.net/manual/en/class.pdo-pgsql.php> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)

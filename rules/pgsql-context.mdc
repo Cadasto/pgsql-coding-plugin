@@ -1,5 +1,5 @@
 ---
-description: PostgreSQL coding standards for .sql files (PostgreSQL 18 floor, 19 additions as hints). Mirrors the pgsql-coding router skill for Cursor.
+description: PostgreSQL coding standards for .sql files (PostgreSQL 18 floor, 19 additions labelled). Mirrors the pgsql-coding router skill for Cursor.
 globs: ["**/*.sql"]
 alwaysApply: false
 ---
@@ -9,7 +9,7 @@ alwaysApply: false
 This Cursor rule mirrors the `pgsql-coding` router skill and attaches to `.sql` files only; for SQL inside a `.go` or `.php` file, read the `pgsql-query` skill or the sibling the change needs. Two principles:
 
 - **Evidence beats reasoning.** A plan from `EXPLAIN (ANALYZE, BUFFERS)` decides whether an index or a rewrite helps. `squawk` decides whether a migration takes a dangerous lock. `plpgsql_check` finds PL/pgSQL errors. Run the tool; do not reason out what it decides.
-- **The floor is PostgreSQL 18.** PostgreSQL 19 additions are hints until the project's server runs 19. The router's `versions.md` reference lists what needs 17, 18 or 19.
+- **The floor is PostgreSQL 18.** PostgreSQL 19 (released 2026-11-19) additions are labelled "needs PostgreSQL 19"; use them only when the project's server runs 19. The router's `versions.md` reference lists what needs 17, 18 or 19.
 
 | Topic | Run (deterministic) | Skill |
 |---|---|---|

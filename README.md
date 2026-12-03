@@ -10,7 +10,7 @@ An AI plugin by **Cadasto B.V.** that teaches AI coding assistants how to write,
 
 The plugin owns the judgement layer. The deterministic checks stay with the tools: `EXPLAIN (ANALYZE, BUFFERS)` decides whether an index or a rewrite helps, [squawk](https://squawkhq.com) decides whether a migration takes a dangerous lock, and [plpgsql_check](https://github.com/okbob/plpgsql_check) checks PL/pgSQL. Each skill names the tool that settles a rule and cites the source a judgement comes from, mostly the [PostgreSQL 18 manual](https://www.postgresql.org/docs/18/index.html).
 
-**Requirements.** A Claude Code or Cursor host. The plugin is Markdown, JSON and three shell hooks, with no build step and no MCP server. The guidance targets **PostgreSQL 18** (PostgreSQL 19 additions are flagged as hints until it is released). The hooks use `squawk` when it is installed; `psql`, a PostgreSQL 18 test database, and the `plpgsql_check` extension make the skills' evidence steps possible. See [Host toolchain](docs/install.md#host-toolchain).
+**Requirements.** A Claude Code or Cursor host. The plugin is Markdown, JSON and three shell hooks, with no build step and no MCP server. The guidance targets **PostgreSQL 18** (PostgreSQL 19 additions are labelled "needs PostgreSQL 19"). The hooks use `squawk` when it is installed; `psql`, a PostgreSQL 18 test database, and the `plpgsql_check` extension make the skills' evidence steps possible. See [Host toolchain](docs/install.md#host-toolchain).
 
 ## Table of contents
 

@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- Skills: PostgreSQL 19 (released 2026-11-19) sections renamed from `## Newer in PostgreSQL 19 (hints)` to `## Needs PostgreSQL 19`; the floor stays PostgreSQL 18.
+- Skills: `versions.md` gains the "Arrived in PostgreSQL 19" table and the final PG 19 incompatibilities; latest PG 18 minor is 18.7.
+- Agents, Cursor rule `rules/pgsql-context.mdc`, Hooks: the banner and descriptions say PostgreSQL 19 additions are labelled, not hints.
+- Docs: `docs/versioning.md` separates a major release from a floor move; `docs/authoring.md` source registry re-dated 2026-12-03.
+
 ## [0.1.0] - 2026-10-27
 
 ### Added

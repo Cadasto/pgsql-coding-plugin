@@ -13,7 +13,7 @@ Backstop: `EXPLAIN (ANALYZE, BUFFERS)` before and after; a test that proves the 
 - OR across different columns
 - CTEs referenced more than once
 - A SubPlan per outer row
-- Newer in PostgreSQL 19 (hints)
+- Needs PostgreSQL 19
 - Sources
 
 ## NOT IN with a subquery
@@ -80,9 +80,9 @@ SELECT reltuples::bigint AS estimate FROM pg_class WHERE oid = 'public.orders'::
 - **Evidence:** a `SubPlan` in the target list or a filter whose `loops` equals the outer row count; actual time per loop times `loops` is the cost ([Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)).
 - **Rewrite:** express it as a join or a `LEFT JOIN LATERAL` so the planner can choose the join method, then compare the plans. Keep the rewrite only if the plan and the timing improve.
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-Release candidate only ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)):
+PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `NOT IN` becomes an anti-join when NULLs are not present, and more `LEFT JOIN`s become anti-joins. `NOT EXISTS` stays correct on every version, so keep the rule.
 - Some aggregation can run before joins, reducing the rows processed.
@@ -99,5 +99,5 @@ Release candidate only ([release notes 19](https://www.postgresql.org/docs/19/re
 - Combining Multiple Indexes: <https://www.postgresql.org/docs/18/indexes-bitmap-scans.html> (checked 2026-10-27)
 - WITH Queries, CTE materialization: <https://www.postgresql.org/docs/18/queries-with.html> (checked 2026-10-27)
 - PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)
 - Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).

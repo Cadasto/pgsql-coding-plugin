@@ -7,7 +7,7 @@ Backstop: `SHOW server_version;` on the project's database, or the image tag in 
 ## Rules
 
 - **When a project runs 17 or older, check this list before suggesting a feature,** and say which suggestion needs an upgrade. Older features (15 and before) carry their version inline in the skill that teaches them.
-- **Label a PostgreSQL 19 feature.** Release candidate 1 shipped on 2026-10-15 and there is no release date yet ([postgresql.org](https://www.postgresql.org/)).
+- **Label a PostgreSQL 19 feature.** PostgreSQL 19 was released on 2026-11-19, but the floor stays at 18: suggest a 19 form only when the project's server runs 19, and say so ([postgresql.org](https://www.postgresql.org/)).
 - **Check incompatibilities on every major upgrade.** Each release notes page opens with a "Migration to Version N" section that lists behaviour changes. Read it before upgrading.
 
 ## Arrived in PostgreSQL 17
@@ -49,25 +49,25 @@ From the [PostgreSQL 18 release notes](https://www.postgresql.org/docs/18/releas
 
 PG 18 incompatibilities that reach application SQL include: `VACUUM` and `ANALYZE` now process inheritance children by default (`ONLY` restores the old behaviour), `COPY FROM` no longer treats `\.` as an end-of-file marker in CSV files (psql still does when it reads from `STDIN`), and `AFTER` triggers run as the role that was active when the event was queued ([release notes, migration section](https://www.postgresql.org/docs/18/release-18.html)).
 
-## PostgreSQL 19 (release candidate; hints only)
+## Arrived in PostgreSQL 19
 
-From the [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html), as of 2026-10-09. The notes may still change before release.
+From the [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html) (released 2026-11-19). Each focused skill lists these under `## Needs PostgreSQL 19`.
 
 | Feature | Skill |
 |---|---|
 | `INSERT ... ON CONFLICT DO SELECT ... RETURNING` | `pgsql-query` |
 | `IGNORE NULLS` and `RESPECT NULLS` for `lead()`, `lag()`, `first_value()`, `last_value()`, `nth_value()` | `pgsql-query` |
 | jsonpath string methods (`lower()`, `upper()`, `replace()`, `split_part()`, trims); `IS JSON` on domains; `COPY ... TO` in JSON | `pgsql-jsonb` |
-| `REPACK` and `REPACK (CONCURRENTLY)` replace `VACUUM FULL` and `CLUSTER` | `pgsql-migrations` |
+| `REPACK` and `REPACK (CONCURRENTLY)` replace `VACUUM FULL` and `CLUSTER`, which remain for compatibility | `pgsql-migrations` |
 | `ALTER CONSTRAINT ... [NOT] ENFORCED` on `CHECK` constraints | `pgsql-schema` |
 | Planner: `NOT IN` becomes an anti-join when NULLs cannot occur; aggregation before joins; `EXPLAIN (ANALYZE, IO)`; JIT off by default | `pgsql-performance` |
 | `pg_plan_advice` and `pg_stash_advice` extensions | `pgsql-performance` |
 
-PG 19 incompatibilities to watch: `json_array()` over zero rows returns `[]` instead of `NULL`; `standard_conforming_strings` is always on; `default_toast_compression` becomes `lz4`; RADIUS authentication is removed.
+PG 19 incompatibilities that reach application SQL include: `json_array()` over zero rows returns `[]` instead of `NULL`; `standard_conforming_strings` is always on and `escape_string_warning` is removed; full text search and `pg_trgm` classify characters with the database's locale provider, so reindex and recompute stored `tsvector` values; `COPY FROM ... WHERE` may no longer reference system columns; a `READ ONLY` transaction stays read-only through `postgres_fdw`; RADIUS authentication is removed ([release notes, migration section](https://www.postgresql.org/docs/19/release-19.html)). Not an incompatibility, but visible: `default_toast_compression` now defaults to `lz4`.
 
 ## Sources
 
 - PostgreSQL 17 release notes: <https://www.postgresql.org/docs/17/release-17.html> (checked 2026-10-27)
-- PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27; latest minor 18.6, 2026-08-13)
-- PostgreSQL 19 release notes: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27; notes as of 2026-10-09)
-- PostgreSQL 19 RC 1 announcement on the home page: <https://www.postgresql.org/> (checked 2026-10-27)
+- PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-12-03; latest minor 18.7, 2026-11-12)
+- PostgreSQL 19 release notes: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03; 19.0 released 2026-11-19)
+- PostgreSQL 19 release announcement on the home page: <https://www.postgresql.org/> (checked 2026-12-03)

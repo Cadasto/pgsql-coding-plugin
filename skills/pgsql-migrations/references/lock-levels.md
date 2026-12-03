@@ -56,9 +56,9 @@ WHERE cardinality(pg_blocking_pids(pid)) > 0;
 - Columns: [`pg_stat_activity`](https://www.postgresql.org/docs/18/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW).
 - **Ending the blocking session is the user's decision;** otherwise let the lock timeout cancel the migration and rerun it (*Timeouts* above).
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-These apply once the server runs PostgreSQL 19 ([release notes 19](https://www.postgresql.org/docs/19/release-19.html), as of 2026-10-09):
+PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - **`log_lock_waits` is on by default,** so a migration stuck behind a lock shows up in the server log.
 - **`max_locks_per_transaction` defaults to 128 instead of 64,** and lock memory is sized differently: an existing setting must be doubled to keep its old capacity.
@@ -77,4 +77,4 @@ These apply once the server runs PostgreSQL 19 ([release notes 19](https://www.p
 - PostgreSQL 18, `pg_stat_activity`: <https://www.postgresql.org/docs/18/monitoring-stats.html> (checked 2026-10-27)
 - squawk, applying migrations safely: <https://squawkhq.com/docs/safe_migrations> (checked 2026-10-27)
 - Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)

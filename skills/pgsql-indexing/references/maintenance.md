@@ -12,7 +12,7 @@ Backstop: the catalog queries below; each runs read-only on PostgreSQL 18 (check
 - Foreign keys without an index
 - Bloat and the GIN pending list
 - Collation changes
-- What-if testing with HypoPG, then PostgreSQL 19 hints
+- What-if testing with HypoPG, then what needs PostgreSQL 19
 
 ## Invalid indexes
 
@@ -107,7 +107,9 @@ SELECT index_name, pg_size_pretty(hypopg_relation_size(indexrelid)) FROM hypopg_
 SELECT hypopg_reset();  -- hypopg_hide_index(oid) instead previews a plan without a real index
 ```
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
+
+PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `pg_stat_all_indexes` and `pg_stat_user_indexes` gain a `stats_reset` column, so an unused-index check can read the reset time per index ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
 - `REPACK` rewrites a table and all its indexes; `REPACK (CONCURRENTLY) ... USING INDEX` reorders rows by an index without blocking reads and writes, which can restore the physical order a BRIN index depends on ([REPACK](https://www.postgresql.org/docs/19/sql-repack.html)).
@@ -128,6 +130,6 @@ SELECT hypopg_reset();  -- hypopg_hide_index(oid) instead previews a plan withou
 - PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27)
 - HypoPG usage: <https://hypopg.readthedocs.io/en/latest/usage.html> (checked 2026-10-27)
 - PostgreSQL wiki, Index Maintenance (query shapes): <https://wiki.postgresql.org/wiki/Index_Maintenance> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)
 - REPACK (19): <https://www.postgresql.org/docs/19/sql-repack.html> (checked 2026-10-27)
 - Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).

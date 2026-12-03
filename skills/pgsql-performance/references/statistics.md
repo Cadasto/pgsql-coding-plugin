@@ -10,7 +10,7 @@ Backstop: the `rows=` estimate against the actual rows in `EXPLAIN (ANALYZE, BUF
 - Reading pg_stats
 - Per-column targets and overrides
 - Correlated columns and expressions
-- Newer in PostgreSQL 19 (hints)
+- Needs PostgreSQL 19
 - Sources
 
 ## Fresh statistics
@@ -83,9 +83,9 @@ ANALYZE events;
 
 - **Confirm with the plan.** Re-run `EXPLAIN (ANALYZE, BUFFERS)` and check the estimate moved toward the actual rows; the manual's examples do exactly this ([CREATE STATISTICS](https://www.postgresql.org/docs/18/sql-createstatistics.html)).
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-Release candidate only ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)):
+PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - Extended statistics on virtual generated columns.
 - `pg_restore_extended_stats()` and `pg_clear_extended_stats()`; `pg_dump` can include restorable extended statistics.
@@ -101,4 +101,4 @@ Release candidate only ([release notes 19](https://www.postgresql.org/docs/19/re
 - Routine Vacuuming, temporary and partitioned tables: <https://www.postgresql.org/docs/18/routine-vacuuming.html> (checked 2026-10-27)
 - Cumulative Statistics, `pg_stat_all_tables`: <https://www.postgresql.org/docs/18/monitoring-stats.html> (checked 2026-10-27)
 - EXPLAIN, Notes: <https://www.postgresql.org/docs/18/sql-explain.html> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)

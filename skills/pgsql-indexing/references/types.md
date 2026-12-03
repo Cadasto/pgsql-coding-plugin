@@ -49,7 +49,9 @@ JOIN pg_opclass AS opc ON opc.opcmethod = am.oid
 ORDER BY index_method, opclass_name;
 ```
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
+
+PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - The default index operator classes for `inet` and `cidr` change from `btree_gist` to GiST's own, and `pg_upgrade` refuses clusters that still hold `btree_gist` `inet`/`cidr` indexes ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
 - `btree_gin` supports all cross-type comparisons that B-tree supports ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
@@ -70,5 +72,5 @@ ORDER BY index_method, opclass_name;
 - Using `EXPLAIN`: <https://www.postgresql.org/docs/18/using-explain.html> (checked 2026-10-27)
 - CREATE INDEX: <https://www.postgresql.org/docs/18/sql-createindex.html> (checked 2026-10-27)
 - PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)
 - Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).

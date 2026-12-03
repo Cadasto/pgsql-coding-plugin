@@ -14,7 +14,7 @@ Backstop: the squawk rules listed in SKILL.md; everything else here passes squaw
 - Enums, CHECK lists and lookup tables
 - Domains, arrays, ranges
 - Generated columns
-- Newer in PostgreSQL 19 (hints)
+- Needs PostgreSQL 19
 
 ## Rules
 
@@ -88,9 +88,9 @@ currency text NOT NULL CHECK (currency ~ '^[A-Z]{3}$')
 total numeric GENERATED ALWAYS AS (quantity * unit_price) STORED
 ```
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-Not rules until PostgreSQL 19 is released ([PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html)):
+PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - A 64-bit unsigned `oid8` type.
 - Extended statistics on virtual generated columns.
@@ -106,4 +106,4 @@ Not rules until PostgreSQL 19 is released ([PostgreSQL 19 release notes](https:/
 - Generated columns: <https://www.postgresql.org/docs/18/ddl-generated-columns.html>; ALTER TABLE: <https://www.postgresql.org/docs/18/sql-altertable.html> (checked 2026-10-27)
 - PostgreSQL 18 release announcement: <https://www.postgresql.org/about/news/postgresql-18-released-3142/> (checked 2026-10-27)
 - PostgreSQL wiki, Don't Do This: <https://wiki.postgresql.org/wiki/Don%27t_Do_This> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)

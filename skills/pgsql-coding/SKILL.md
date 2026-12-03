@@ -1,6 +1,6 @@
 ---
 name: pgsql-coding
-description: PostgreSQL coding-standards router for PostgreSQL 18 and later (19 additions flagged as hints). This skill should be used when a task writes, reviews, tunes or debugs SQL, a .sql file, a migration, a schema, or a query string in Go (pgx) or PHP (PDO) code, when the task spans several areas, or when the question is which tool or standard applies, for example "review this SQL", "write a Postgres query for this" or "what should I check before this migration ships". It names the deterministic tool to run (EXPLAIN, squawk, plpgsql_check), then the focused skill that owns the topic (pgsql-query, pgsql-jsonb, pgsql-schema, pgsql-indexing, pgsql-performance, pgsql-migrations, pgsql-lint-setup). Loading the router alone does not apply the standards; load the skill it names next. For one already-identified topic, load that skill directly. Not for other databases (MySQL, SQLite, SQL Server) and not for Go or PHP style, which go-coding and php-coding own.
+description: PostgreSQL coding-standards router for PostgreSQL 18 and later (19 additions labelled). This skill should be used when a task writes, reviews, tunes or debugs SQL, a .sql file, a migration, a schema, or a query string in Go (pgx) or PHP (PDO) code, when the task spans several areas, or when the question is which tool or standard applies, for example "review this SQL", "write a Postgres query for this" or "what should I check before this migration ships". It names the deterministic tool to run (EXPLAIN, squawk, plpgsql_check), then the focused skill that owns the topic (pgsql-query, pgsql-jsonb, pgsql-schema, pgsql-indexing, pgsql-performance, pgsql-migrations, pgsql-lint-setup). Loading the router alone does not apply the standards; load the skill it names next. For one already-identified topic, load that skill directly. Not for other databases (MySQL, SQLite, SQL Server) and not for Go or PHP style, which go-coding and php-coding own.
 ---
 
 # pgsql-coding: PostgreSQL standards router
@@ -8,7 +8,7 @@ description: PostgreSQL coding-standards router for PostgreSQL 18 and later (19 
 Route the PostgreSQL task to the skill and the tool that own it. This skill is an index, not the standard. Two principles drive it:
 
 - **Evidence beats reasoning.** A plan from `EXPLAIN (ANALYZE, BUFFERS)` decides whether an index or a rewrite helps. `squawk` decides whether a migration takes a dangerous lock. `plpgsql_check` finds PL/pgSQL errors before run time. Run the tool; the skills hold the judgment the tools cannot supply.
-- **The floor is PostgreSQL 18.** Write PG 18 forms with no fallback for older servers. PostgreSQL 19 additions are hints until the project's server runs 19. When a project pins an older server, say which suggestion needs 18 ([versions.md](references/versions.md) lists them) instead of writing a statement that will not run there.
+- **The floor is PostgreSQL 18.** Write PG 18 forms with no fallback for older servers. PostgreSQL 19 (released 2026-11-19) additions are labelled "needs PostgreSQL 19"; use them only when the project's server runs 19. When a project pins an older server, say which suggestion needs 18 ([versions.md](references/versions.md) lists them) instead of writing a statement that will not run there.
 
 ## Routing table
 
@@ -69,7 +69,7 @@ Anything a person reads, such as a PR description, a review comment or a questio
 
 ## Authoritative sources (cite, don't guess)
 
-- PostgreSQL 18 manual: <https://www.postgresql.org/docs/18/index.html>; release notes 18: <https://www.postgresql.org/docs/18/release-18.html>; release notes 19 (hints): <https://www.postgresql.org/docs/19/release-19.html>
+- PostgreSQL 18 manual: <https://www.postgresql.org/docs/18/index.html>; release notes 18: <https://www.postgresql.org/docs/18/release-18.html>; release notes 19: <https://www.postgresql.org/docs/19/release-19.html>
 - PostgreSQL wiki, "Don't Do This": <https://wiki.postgresql.org/wiki/Don%27t_Do_This>
 - pgx v5: <https://pkg.go.dev/github.com/jackc/pgx/v5>; PHP PDO PostgreSQL driver: <https://www.php.net/manual/en/ref.pdo-pgsql.php>
 - squawk rules: <https://squawkhq.com/docs/rules>; plpgsql_check: <https://github.com/okbob/plpgsql_check>

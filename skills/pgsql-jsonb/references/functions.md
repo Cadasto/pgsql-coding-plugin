@@ -13,7 +13,7 @@ Deterministic backstop: none. Run the expression in `psql` against PostgreSQL 18
 - Expanding JSON into rows
 - SQL/JSON query functions and JSON_TABLE
 - jsonpath
-- Newer in PostgreSQL 19 (hints)
+- Needs PostgreSQL 19
 
 ## Extracting and comparing
 
@@ -81,9 +81,9 @@ FROM orders o,
 - **Use the `_tz` functions for time zone comparisons, and never in an index.** A `.datetime()` comparison that needs a time zone conversion raises an error in `jsonb_path_exists`; `jsonb_path_exists_tz` handles it but is STABLE, so it "cannot be used in indexes" ([SQL/JSON path](https://www.postgresql.org/docs/18/functions-json.html#FUNCTIONS-SQLJSON-PATH)).
 - **Double backslashes in `like_regex`.** The pattern is a jsonpath string literal inside an SQL literal, and PostgreSQL uses its POSIX engine, not the standard `LIKE_REGEX` ([regular expression deviation](https://www.postgresql.org/docs/18/functions-json.html#FUNCTIONS-SQLJSON-REGULAR-EXPRESSION-DEVIATION)).
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-PostgreSQL 19 is a release candidate; these are not rules until a project runs it ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `json_array()` over a query that returns no rows returns `[]` instead of NULL. Code relying on the NULL changes behaviour on upgrade.
 - jsonpath gains `ltrim()`, `rtrim()`, `btrim()`, `lower()`, `upper()`, `initcap()`, `replace()` and `split_part()`, all immutable.
@@ -97,5 +97,5 @@ PostgreSQL 19 is a release candidate; these are not rules until a project runs i
 - Aggregate functions, PostgreSQL 18: <https://www.postgresql.org/docs/18/functions-aggregate.html> (checked 2026-10-27)
 - Release notes 17 (SQL/JSON functions): <https://www.postgresql.org/docs/17/release-17.html> (checked 2026-10-27)
 - Release notes 18 (jsonb null casts, `strip_in_arrays`): <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27)
-- Release notes 19, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- Release notes 19, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)
 - Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).

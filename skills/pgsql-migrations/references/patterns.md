@@ -131,7 +131,7 @@ ALTER TABLE events DETACH PARTITION events_2025_01 CONCURRENTLY;
 ```
 
 - **`DETACH PARTITION ... CONCURRENTLY` uses two transactions and `SHARE UPDATE EXCLUSIVE` on the parent.** It cannot run in a transaction block or with a default partition; finish an interrupted one with `FINALIZE` ([DETACH PARTITION](https://www.postgresql.org/docs/18/sql-altertable.html#SQL-ALTERTABLE-DETACH-PARTITION)). squawk: `require-concurrent-partition-detach`.
-- **`VACUUM FULL` and `CLUSTER` take `ACCESS EXCLUSIVE`** ([13.3.1](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-TABLES)); keep them out of migrations on live tables. PostgreSQL 19's replacement is under the hints in `lock-levels.md`.
+- **`VACUUM FULL` and `CLUSTER` take `ACCESS EXCLUSIVE`** ([13.3.1](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-TABLES)); keep them out of migrations on live tables. PostgreSQL 19's replacement, `REPACK (CONCURRENTLY)`, is under "Needs PostgreSQL 19" in `lock-levels.md`.
 
 ## Sources
 
