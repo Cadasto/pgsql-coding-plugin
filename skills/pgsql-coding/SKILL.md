@@ -8,7 +8,7 @@ description: PostgreSQL coding-standards router for PostgreSQL 18 and later (19 
 Route the PostgreSQL task to the skill and the tool that own it. This skill is an index, not the standard. Two principles drive it:
 
 - **Evidence beats reasoning.** A plan from `EXPLAIN (ANALYZE, BUFFERS)` decides whether an index or a rewrite helps. `squawk` decides whether a migration takes a dangerous lock. `plpgsql_check` finds PL/pgSQL errors before run time. Run the tool; the skills hold the judgment the tools cannot supply.
-- **The floor is PostgreSQL 18.** Write PG 18 forms with no fallback for older servers. PostgreSQL 19 (released 2026-11-19) additions are labelled "needs PostgreSQL 19"; use them only when the project's server runs 19. When a project pins an older server, say which suggestion needs 18 ([versions.md](references/versions.md) lists them) instead of writing a statement that will not run there.
+- **The floor is PostgreSQL 18.** Write PG 18 forms with no fallback for older servers. PostgreSQL 19 additions are labelled "needs PostgreSQL 19"; use them only when the project's server runs 19. When a project pins an older server, say which suggestion needs 18 ([versions.md](references/versions.md) lists them) instead of writing a statement that will not run there.
 
 ## Routing table
 

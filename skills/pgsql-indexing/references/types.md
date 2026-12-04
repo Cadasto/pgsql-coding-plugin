@@ -51,10 +51,15 @@ ORDER BY index_method, opclass_name;
 
 ## Needs PostgreSQL 19
 
-PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
-- The default index operator classes for `inet` and `cidr` change from `btree_gist` to GiST's own, and `pg_upgrade` refuses clusters that still hold `btree_gist` `inet`/`cidr` indexes ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
 - `btree_gin` supports all cross-type comparisons that B-tree supports ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
+
+## Changes on PostgreSQL 19
+
+These change existing indexes once the server moves to 19; act on them before the upgrade ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+
+- **The default index operator classes for `inet` and `cidr` change from `btree_gist` to GiST's own,** and `pg_upgrade` refuses clusters that still hold `btree_gist` `inet`/`cidr` indexes ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
 
 ## Sources
 

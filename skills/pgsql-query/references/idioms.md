@@ -96,7 +96,7 @@ LIMIT 50;
 
 ## Needs PostgreSQL 19
 
-PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `lead`, `lag`, `first_value`, `last_value` and `nth_value` accept `IGNORE NULLS` and `RESPECT NULLS`. PostgreSQL 18 does not implement them ([window functions](https://www.postgresql.org/docs/18/functions-window.html)).
 - `random(min, max)` gains `date`, `timestamp` and `timestamptz` versions.

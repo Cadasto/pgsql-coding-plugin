@@ -24,7 +24,7 @@ While on the `0.x` line, treat the plugin as pre-stable: a breaking change may s
 
 ## Moving the PostgreSQL floor
 
-The floor (PostgreSQL 18 today) is stated in the router, the Cursor rule, the session-start banner, the agent, every skill's version notes, AGENTS.md and README.md. A release and a floor move are separate events. When a major is released, rename its `## Newer in PostgreSQL N (hints)` sections to `## Needs PostgreSQL N` and keep the floor; PostgreSQL 19 took that step on 2026-12-03, with the floor kept at 18. When the floor itself moves, follow the refresh procedure in [authoring.md](authoring.md#refreshing-the-standards-baseline-source-registry): write each `## Needs PostgreSQL N` item flat in the rules, move the old floor's table in the router's `versions.md` to provenance, and bump **minor**.
+The floor (PostgreSQL 18 today) is stated in the router, the Cursor rule, the session-start banner, the agent, every skill's version notes, AGENTS.md and README.md. A release and a floor move are separate events. When a major is released, rename its `## Newer in PostgreSQL N (hints)` sections to `## Needs PostgreSQL N`, move its behaviour changes into `## Changes on PostgreSQL N`, and keep the floor. When the floor itself moves, follow the refresh procedure in [authoring.md](authoring.md#refreshing-the-standards-baseline-source-registry): write each `## Needs PostgreSQL N` item flat in the rules, fold each `## Changes on PostgreSQL N` item into the rule it changes or drop it, move the old floor's table in the router's `versions.md` to provenance, and bump **minor**.
 
 ## No MCP coupling
 

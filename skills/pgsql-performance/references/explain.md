@@ -10,6 +10,7 @@ Backstop: the plan itself. Run `EXPLAIN (ANALYZE, BUFFERS)` on data of realistic
 - Reading a plan
 - Plans for prepared statements
 - Needs PostgreSQL 19
+- Changes on PostgreSQL 19
 - Sources
 
 ## Getting a plan
@@ -76,9 +77,14 @@ EXPLAIN (GENERIC_PLAN) SELECT * FROM orders WHERE tenant_id = $1 AND status = $2
 
 ## Needs PostgreSQL 19
 
-PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `EXPLAIN (ANALYZE, IO)` reports asynchronous I/O activity.
+
+## Changes on PostgreSQL 19
+
+These change what a plan shows once the server runs 19, with no code change ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+
 - `EXPLAIN` shows Memoize cache and lookup estimates, which explain why Memoize was chosen.
 - JIT is disabled by default; the `JIT:` block disappears unless a site enables `jit` for analytical queries.
 

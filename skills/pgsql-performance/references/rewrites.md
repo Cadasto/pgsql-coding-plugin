@@ -13,7 +13,7 @@ Backstop: `EXPLAIN (ANALYZE, BUFFERS)` before and after; a test that proves the 
 - OR across different columns
 - CTEs referenced more than once
 - A SubPlan per outer row
-- Needs PostgreSQL 19
+- Changes on PostgreSQL 19
 - Sources
 
 ## NOT IN with a subquery
@@ -80,9 +80,9 @@ SELECT reltuples::bigint AS estimate FROM pg_class WHERE oid = 'public.orders'::
 - **Evidence:** a `SubPlan` in the target list or a filter whose `loops` equals the outer row count; actual time per loop times `loops` is the cost ([Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)).
 - **Rewrite:** express it as a join or a `LEFT JOIN LATERAL` so the planner can choose the join method, then compare the plans. Keep the rewrite only if the plan and the timing improve.
 
-## Needs PostgreSQL 19
+## Changes on PostgreSQL 19
 
-PostgreSQL 19 was released on 2026-11-19. These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+The planner does these on its own once the server runs 19, with no code change; a rewrite above may then stop paying for itself, so compare the plans again ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `NOT IN` becomes an anti-join when NULLs are not present, and more `LEFT JOIN`s become anti-joins. `NOT EXISTS` stays correct on every version, so keep the rule.
 - Some aggregation can run before joins, reducing the rows processed.

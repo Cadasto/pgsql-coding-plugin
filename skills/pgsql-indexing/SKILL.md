@@ -33,7 +33,7 @@ Deterministic backstop: `EXPLAIN (ANALYZE, BUFFERS)` on production-like data, af
 |---|---|
 | choosing GIN, GiST, SP-GiST, BRIN or hash; `pg_trgm`; pattern operator classes; collations; full-text search indexes | [types.md](references/types.md) |
 | column order, skip scan, `OR` conditions, partial, expression or covering indexes, index-only scans, sort order, unique and NULL handling, foreign keys, write cost and fillfactor | [design.md](references/design.md) |
-| unused, duplicate, redundant, invalid or missing foreign-key indexes, bloat, collation version changes, HypoPG | [maintenance.md](references/maintenance.md) |
+| unused, duplicate, redundant, invalid or missing foreign-key indexes, bloat, collation version changes, a release that asks for a `REINDEX`, HypoPG | [maintenance.md](references/maintenance.md) |
 
 ## Sources
 
