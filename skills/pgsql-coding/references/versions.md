@@ -1,6 +1,6 @@
 # Versions: what needs PostgreSQL 17, 18, or 19
 
-Read when: a suggestion uses a recent feature and the project's server version is unknown or older than 18, or when deciding whether a PostgreSQL 19 feature may be used.
+Read when: a suggestion uses a recent feature and the project's server version is unknown or older than 18, when deciding whether a PostgreSQL 19 feature may be used, or before the server is upgraded to a new major or minor release.
 
 Backstop: `SHOW server_version;` on the project's database, or the image tag in its compose file or CI config.
 
@@ -9,6 +9,7 @@ Backstop: `SHOW server_version;` on the project's database, or the image tag in 
 - **When a project runs 17 or older, check this list before suggesting a feature,** and say which suggestion needs an upgrade. Older features (15 and before) carry their version inline in the skill that teaches them.
 - **Label a PostgreSQL 19 feature.** PostgreSQL 19 was released on 2026-11-19, but the floor stays at 18: suggest a 19 form only when the project's server runs 19, and say so ([postgresql.org](https://www.postgresql.org/)).
 - **Check incompatibilities on every major upgrade.** Each release notes page opens with a "Migration to Version N" section that lists behaviour changes. Read it before upgrading.
+- **Before a server upgrade, collect what changes on its own.** For 19, read the incompatibilities below, then each `## Changes on PostgreSQL 19` section: `pgsql-jsonb` (`functions.md`), `pgsql-indexing` (`types.md`, `maintenance.md`), `pgsql-migrations` (`lock-levels.md`) and `pgsql-performance` (`explain.md`, `rewrites.md`, `diagnostics.md`). For a minor release, read its notes for a `REINDEX` request; the current ones are under *Arrived in PostgreSQL 18*.
 
 ## Arrived in PostgreSQL 17
 

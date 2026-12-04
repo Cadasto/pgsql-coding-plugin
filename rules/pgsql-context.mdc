@@ -20,6 +20,7 @@ This Cursor rule mirrors the `pgsql-coding` router skill and attaches to `.sql` 
 | A slow query, reading a plan, planner statistics, `CREATE STATISTICS`, generic plans and `plan_cache_mode`, `pg_stat_statements`, `pg_stat_activity`, `auto_explain`, lock waits, bloat | `EXPLAIN (ANALYZE, BUFFERS)`; `pg_stat_statements` | `pgsql-performance` |
 | A migration file, `ALTER TABLE` on a live table, `CREATE INDEX CONCURRENTLY`, `REINDEX CONCURRENTLY`, `NOT VALID` and `VALIDATE`, `ALTER TYPE ... ADD VALUE`, lock timeouts, backfills | `squawk <migration files>` | `pgsql-migrations` |
 | `.squawk.toml`, adding SQL linting to a repository or CI | none | `/pgsql-lint-setup` |
+| Which server version a feature needs, or what to check before upgrading the server (a new major or minor release) | `SHOW server_version;`, then the release notes' migration section | the router's `versions.md` |
 
 ## Route, then load
 

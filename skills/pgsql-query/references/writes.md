@@ -63,7 +63,7 @@ RETURNING a.id, old.balance, new.balance;
 
 These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
-- **Get or create in one statement with `ON CONFLICT (key) DO SELECT ... RETURNING`.** It returns the existing row where `DO NOTHING` returns none, so the second statement above goes; `old` is null for an inserted row. It requires a conflict target and `RETURNING`. `FOR UPDATE`, `FOR NO KEY UPDATE`, `FOR SHARE` or `FOR KEY SHARE` locks the row and needs `UPDATE` privilege on a column. A `WHERE` condition that is false drops the row from the result, so leave it out when the caller needs a row back ([INSERT, PostgreSQL 19](https://www.postgresql.org/docs/19/sql-insert.html)).
+- **Get or create in one statement with `ON CONFLICT (key) DO SELECT ... RETURNING`.** It returns the existing row where `DO NOTHING` returns none, so the second statement above goes. `old` is null for an inserted row; `xmax = 0` is no signal here, because an existing row returned without a lock has it too. It requires a conflict target and `RETURNING`. `FOR UPDATE`, `FOR NO KEY UPDATE`, `FOR SHARE` or `FOR KEY SHARE` locks the row and needs `UPDATE` privilege on a column. A `WHERE` condition that is false drops the row from the result, so leave it out when the caller needs a row back ([INSERT, PostgreSQL 19](https://www.postgresql.org/docs/19/sql-insert.html)).
 
 ```sql
 INSERT INTO customers (email, name) VALUES ($1, $2)
@@ -77,4 +77,4 @@ RETURNING id, (old.id IS NULL) AS inserted;
 - pgx v5 (v5.11.0): <https://pkg.go.dev/github.com/jackc/pgx/v5> (checked 2026-10-27)
 - PHP manual, `Pdo\Pgsql`: <https://www.php.net/manual/en/class.pdo-pgsql.php> (checked 2026-10-27)
 - PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-04)
-- PostgreSQL 19, INSERT (`ON CONFLICT DO SELECT`): <https://www.postgresql.org/docs/19/sql-insert.html> (checked 2026-12-04; the example, the `WHERE` drop and both required clauses run on 19.0)
+- PostgreSQL 19, INSERT (`ON CONFLICT DO SELECT`): <https://www.postgresql.org/docs/19/sql-insert.html> (checked 2026-12-04; the example, the `WHERE` drop, `xmax` against `old` and both required clauses run on 19.0)

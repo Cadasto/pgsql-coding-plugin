@@ -1,6 +1,6 @@
 ---
 name: pgsql-coding
-description: PostgreSQL coding-standards router for PostgreSQL 18 and later (19 additions labelled). This skill should be used when a task writes, reviews, tunes or debugs SQL, a .sql file, a migration, a schema, or a query string in Go (pgx) or PHP (PDO) code, when the task spans several areas, or when the question is which tool or standard applies, for example "review this SQL", "write a Postgres query for this" or "what should I check before this migration ships". It names the deterministic tool to run (EXPLAIN, squawk, plpgsql_check), then the focused skill that owns the topic (pgsql-query, pgsql-jsonb, pgsql-schema, pgsql-indexing, pgsql-performance, pgsql-migrations, pgsql-lint-setup). Loading the router alone does not apply the standards; load the skill it names next. For one already-identified topic, load that skill directly. Not for other databases (MySQL, SQLite, SQL Server) and not for Go or PHP style, which go-coding and php-coding own.
+description: PostgreSQL coding-standards router for PostgreSQL 18 and later. This skill should be used when a task writes, reviews, tunes or debugs SQL, a .sql file, a migration, a schema, or a query string in Go (pgx) or PHP (PDO) code, when the task spans several areas, when the server is upgraded, or when the question is which tool or standard applies, for example "review this SQL", "write a Postgres query for this", "what should I check before this migration ships" or "what breaks when we upgrade to PostgreSQL 19". It names the deterministic tool to run (EXPLAIN, squawk, plpgsql_check), then the focused skill that owns the topic (pgsql-query, pgsql-jsonb, pgsql-schema, pgsql-indexing, pgsql-performance, pgsql-migrations, pgsql-lint-setup). Loading the router alone does not apply the standards; load the skill it names next. For one already-identified topic, load that skill directly. Not for other databases (MySQL, SQLite, SQL Server) and not for Go or PHP style, which go-coding and php-coding own.
 ---
 
 # pgsql-coding: PostgreSQL standards router
@@ -21,7 +21,7 @@ Route the PostgreSQL task to the skill and the tool that own it. This skill is a
 | A slow query, reading a plan, planner statistics, `CREATE STATISTICS`, generic plans and `plan_cache_mode`, `pg_stat_statements`, `pg_stat_activity`, `auto_explain`, lock waits, bloat | `EXPLAIN (ANALYZE, BUFFERS)`; `pg_stat_statements` | `pgsql-performance` |
 | A migration file, `ALTER TABLE` on a live table, `CREATE INDEX CONCURRENTLY`, `REINDEX CONCURRENTLY`, `NOT VALID` and `VALIDATE`, `ALTER TYPE ... ADD VALUE`, lock timeouts, backfills | `squawk <migration files>` | `pgsql-migrations` |
 | `.squawk.toml`, adding SQL linting to a repository or CI | none | `/pgsql-lint-setup` |
-| Which server version a feature needs | `SHOW server_version;` | [versions.md](references/versions.md) |
+| Which server version a feature needs, or what to check before upgrading the server (a new major or minor release) | `SHOW server_version;`, then the release notes' migration section | [versions.md](references/versions.md) |
 
 ## Route, then load
 
