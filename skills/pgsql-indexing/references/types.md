@@ -49,10 +49,26 @@ JOIN pg_opclass AS opc ON opc.opcmethod = am.oid
 ORDER BY index_method, opclass_name;
 ```
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-- The default index operator classes for `inet` and `cidr` change from `btree_gist` to GiST's own, and `pg_upgrade` refuses clusters that still hold `btree_gist` `inet`/`cidr` indexes ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+
 - `btree_gin` supports all cross-type comparisons that B-tree supports ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
+
+## Changes on PostgreSQL 19
+
+These change existing indexes once the server moves to 19; act on them before the upgrade ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+
+- **Rebuild `btree_gist` indexes on `inet` and `cidr` before `pg_upgrade` to 19.** Their operator classes can miss rows, the default moves to GiST's own `inet_ops`, and `pg_upgrade` refuses a cluster that still holds one ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)). On 18 with `btree_gist` installed, a plain `USING gist (ip)` gets `gist_inet_ops`, so name `inet_ops` in the replacement, built as `pgsql-migrations` describes (checked on 18.7).
+
+```sql
+SELECT DISTINCT i.indexrelid::regclass AS index_name
+FROM pg_index AS i
+JOIN pg_opclass AS opc ON opc.oid = ANY (i.indclass::oid[])
+WHERE opc.opcname IN ('gist_inet_ops', 'gist_cidr_ops');
+
+CREATE INDEX CONCURRENTLY sessions_client_ip_gist ON sessions USING gist (client_ip inet_ops);
+```
 
 ## Sources
 
@@ -70,5 +86,6 @@ ORDER BY index_method, opclass_name;
 - Using `EXPLAIN`: <https://www.postgresql.org/docs/18/using-explain.html> (checked 2026-10-27)
 - CREATE INDEX: <https://www.postgresql.org/docs/18/sql-createindex.html> (checked 2026-10-27)
 - PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
-- Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19), `inet`/`cidr` operator classes and `pg_upgrade`: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-04)
+- `btree_gist`: <https://www.postgresql.org/docs/18/btree-gist.html> (checked 2026-12-04)
+- Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27); the `inet` operator-class default and the finder query on 18.7 (2026-12-04).

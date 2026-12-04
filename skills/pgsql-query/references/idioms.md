@@ -12,7 +12,7 @@ Deterministic backstop: none. These forms all run without error and return wrong
 - Window functions and aggregates
 - Ordering and pagination
 - Time
-- Newer in PostgreSQL 19 (hints)
+- Needs PostgreSQL 19
 
 ## NULL logic
 
@@ -94,9 +94,9 @@ LIMIT 50;
 - **Compute local day or month boundaries with a zone, not the session.** `date_trunc('day', ts, 'Europe/Amsterdam')` truncates in that zone. `ts AT TIME ZONE 'Europe/Amsterdam'` turns an instant into that zone's wall time, and the reverse turns a wall time into an instant ([date/time functions](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-ZONECONVERT)).
 - **`now()` is the transaction start time.** It does not move inside a transaction. Use `clock_timestamp()` for elapsed-time measurement inside one ([current time](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-CURRENT)).
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-PostgreSQL 19 is a release candidate. These are hints, not rules ([release notes](https://www.postgresql.org/docs/19/release-19.html)).
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `lead`, `lag`, `first_value`, `last_value` and `nth_value` accept `IGNORE NULLS` and `RESPECT NULLS`. PostgreSQL 18 does not implement them ([window functions](https://www.postgresql.org/docs/18/functions-window.html)).
 - `random(min, max)` gains `date`, `timestamp` and `timestamptz` versions.
@@ -105,4 +105,4 @@ PostgreSQL 19 is a release candidate. These are hints, not rules ([release notes
 ## Sources
 
 - PostgreSQL 18 manual (checked 2026-10-27): [subquery expressions](https://www.postgresql.org/docs/18/functions-subquery.html), [row and array comparisons](https://www.postgresql.org/docs/18/functions-comparisons.html), [aggregate functions](https://www.postgresql.org/docs/18/functions-aggregate.html), [table expressions](https://www.postgresql.org/docs/18/queries-table-expressions.html), [value expressions](https://www.postgresql.org/docs/18/sql-expressions.html), [WITH queries](https://www.postgresql.org/docs/18/queries-with.html), [window functions](https://www.postgresql.org/docs/18/functions-window.html), [SELECT](https://www.postgresql.org/docs/18/sql-select.html), [date/time types](https://www.postgresql.org/docs/18/datatype-datetime.html), [date/time functions](https://www.postgresql.org/docs/18/functions-datetime.html)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)

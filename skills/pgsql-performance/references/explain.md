@@ -9,7 +9,8 @@ Backstop: the plan itself. Run `EXPLAIN (ANALYZE, BUFFERS)` on data of realistic
 - Getting a plan
 - Reading a plan
 - Plans for prepared statements
-- Newer in PostgreSQL 19 (hints)
+- Needs PostgreSQL 19
+- Changes on PostgreSQL 19
 - Sources
 
 ## Getting a plan
@@ -74,11 +75,16 @@ EXPLAIN (GENERIC_PLAN) SELECT * FROM orders WHERE tenant_id = $1 AND status = $2
 
 - **Scope `plan_cache_mode` to the affected work.** `plan_cache_mode` takes `auto` (default), `force_custom_plan` or `force_generic_plan` ([Query Planning settings](https://www.postgresql.org/docs/18/runtime-config-query.html)); set it with `SET LOCAL` or per session. JIT decisions for a generic plan follow the settings in effect at prepare time ([JIT decision](https://www.postgresql.org/docs/18/jit-decision.html)).
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-Release candidate only; use when the project's server runs 19 ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `EXPLAIN (ANALYZE, IO)` reports asynchronous I/O activity.
+
+## Changes on PostgreSQL 19
+
+These change what a plan shows once the server runs 19, with no code change ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+
 - `EXPLAIN` shows Memoize cache and lookup estimates, which explain why Memoize was chosen.
 - JIT is disabled by default; the `JIT:` block disappears unless a site enables `jit` for analytical queries.
 
@@ -98,5 +104,5 @@ Release candidate only; use when the project's server runs 19 ([release notes 19
 - Routine Vacuuming, visibility map: <https://www.postgresql.org/docs/18/routine-vacuuming.html> (checked 2026-10-27)
 - PostgreSQL 18 source, `explain.c` (which counters are per loop, which are totals): <https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/commands/explain.c> (checked 2026-10-27)
 - pgx v5 package docs (`ConnConfig`, `default_query_exec_mode`): <https://pkg.go.dev/github.com/jackc/pgx/v5> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)
 - Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).

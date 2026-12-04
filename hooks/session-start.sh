@@ -40,9 +40,9 @@ if uses_postgres; then
     # Cursor has no Skill tool: give the model, and the briefs it writes for subagents, the
     # absolute path of each skill in the plugin install.
     root="$(printf '%s' "${CURSOR_PLUGIN_ROOT%/}" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"
-    line="› PostgreSQL workspace: pgsql-coding (PostgreSQL 18 floor, 19 as hints). Read the pgsql-coding skill, then the skill for the change (${skills}); each is ${root}/skills/<name>/SKILL.md, and a subagent brief passes that path. pgsql-reviewer for a review, pgsql-plan-analyst for a long EXPLAIN plan${lint}. EXPLAIN (ANALYZE, BUFFERS) before proposing an index or rewrite; squawk on migrations."
+    line="› PostgreSQL workspace: pgsql-coding (PostgreSQL 18 floor, 19 additions labelled). Read the pgsql-coding skill, then the skill for the change (${skills}); each is ${root}/skills/<name>/SKILL.md, and a subagent brief passes that path. pgsql-reviewer for a review, pgsql-plan-analyst for a long EXPLAIN plan${lint}. EXPLAIN (ANALYZE, BUFFERS) before proposing an index or rewrite; squawk on migrations."
   else
-    line="› PostgreSQL workspace: pgsql-coding (PostgreSQL 18 floor, 19 as hints). Load pgsql-coding then the skill for the change (${skills}); pgsql-reviewer for a review, pgsql-plan-analyst for a long EXPLAIN plan${lint}. EXPLAIN (ANALYZE, BUFFERS) before proposing an index or rewrite; squawk on migrations."
+    line="› PostgreSQL workspace: pgsql-coding (PostgreSQL 18 floor, 19 additions labelled). Load pgsql-coding then the skill for the change (${skills}); pgsql-reviewer for a review, pgsql-plan-analyst for a long EXPLAIN plan${lint}. EXPLAIN (ANALYZE, BUFFERS) before proposing an index or rewrite; squawk on migrations."
   fi
   if [ -n "$cursor" ]; then
     printf '{"additional_context":"%s"}\n' "$line"

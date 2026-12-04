@@ -13,7 +13,7 @@ Backstop: none for design. Squawk checks how a constraint is added to a live tab
 - EXCLUDE and temporal keys
 - NOT ENFORCED
 - Names
-- Newer in PostgreSQL 19 (hints)
+- Needs PostgreSQL 19
 
 ## Rules
 
@@ -87,9 +87,9 @@ CREATE TABLE room_booking (
 
 - **Name every constraint a migration will later alter or drop**, so the migration does not depend on a generated name. Keep names under 63 bytes, where PostgreSQL truncates identifiers ([lexical structure](https://www.postgresql.org/docs/18/sql-syntax-lexical.html)).
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-Not rules until PostgreSQL 19 is released ([PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html)):
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `ALTER TABLE ... ALTER CONSTRAINT ... [NOT] ENFORCED` works on CHECK constraints, not only foreign keys.
 - `CREATE SCHEMA` accepts forward references in `FOREIGN KEY` clauses.
@@ -102,4 +102,4 @@ Not rules until PostgreSQL 19 is released ([PostgreSQL 19 release notes](https:/
 - Range types, constraints on ranges: <https://www.postgresql.org/docs/18/rangetypes.html> (checked 2026-10-27)
 - Lexical structure, identifier length: <https://www.postgresql.org/docs/18/sql-syntax-lexical.html> (checked 2026-10-27)
 - PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-03)

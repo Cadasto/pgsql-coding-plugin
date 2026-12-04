@@ -56,14 +56,19 @@ WHERE cardinality(pg_blocking_pids(pid)) > 0;
 - Columns: [`pg_stat_activity`](https://www.postgresql.org/docs/18/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW).
 - **Ending the blocking session is the user's decision;** otherwise let the lock timeout cancel the migration and rerun it (*Timeouts* above).
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-These apply once the server runs PostgreSQL 19 ([release notes 19](https://www.postgresql.org/docs/19/release-19.html), as of 2026-10-09):
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+
+- **`REPACK (CONCURRENTLY)` replaces `VACUUM FULL` and `CLUSTER` on a live table, but still takes `ACCESS EXCLUSIVE` at the end.** The rewrite runs under `SHARE UPDATE EXCLUSIVE`; the final swap of the table and index files takes `ACCESS EXCLUSIVE`, so set `lock_timeout` as for any DDL. It cannot run in a transaction block, a function or a `DO` block, so run it like `CREATE INDEX CONCURRENTLY` (`migration-tools.md`). It refuses a partitioned or `UNLOGGED` table and one with no primary key or index-based replica identity. It is not MVCC-safe: a transaction whose snapshot predates the repack sees the table as empty after it commits ([REPACK](https://www.postgresql.org/docs/19/sql-repack.html)). squawk `prefer-repack` fires only when its `pg_version` is 19 or higher.
+- **`ALTER TABLE ... ALTER CONSTRAINT ... [NOT] ENFORCED` works on `CHECK` constraints,** not only foreign keys.
+
+## Changes on PostgreSQL 19
+
+These change what an existing migration or server setting does once the server runs 19, with no code change; check them before the upgrade ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - **`log_lock_waits` is on by default,** so a migration stuck behind a lock shows up in the server log.
 - **`max_locks_per_transaction` defaults to 128 instead of 64,** and lock memory is sized differently: an existing setting must be doubled to keep its old capacity.
-- **`REPACK (CONCURRENTLY)` rebuilds a table without `ACCESS EXCLUSIVE`,** replacing `VACUUM FULL` and `CLUSTER`, which remain for compatibility. squawk `prefer-repack` fires only when its `pg_version` is 19 or higher.
-- **`ALTER TABLE ... ALTER CONSTRAINT ... [NOT] ENFORCED` works on `CHECK` constraints,** not only foreign keys.
 
 ## Sources
 
@@ -77,4 +82,5 @@ These apply once the server runs PostgreSQL 19 ([release notes 19](https://www.p
 - PostgreSQL 18, `pg_stat_activity`: <https://www.postgresql.org/docs/18/monitoring-stats.html> (checked 2026-10-27)
 - squawk, applying migrations safely: <https://squawkhq.com/docs/safe_migrations> (checked 2026-10-27)
 - Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-04)
+- PostgreSQL 19, REPACK (locks, limits of `CONCURRENTLY`): <https://www.postgresql.org/docs/19/sql-repack.html> (checked 2026-12-04; transaction-block refusal run on 19.0)

@@ -1,5 +1,5 @@
 ---
-description: PostgreSQL coding standards for .sql files (PostgreSQL 18 floor, 19 additions as hints). Mirrors the pgsql-coding router skill for Cursor.
+description: PostgreSQL coding standards for .sql files (PostgreSQL 18 floor, 19 additions labelled). Mirrors the pgsql-coding router skill for Cursor.
 globs: ["**/*.sql"]
 alwaysApply: false
 ---
@@ -9,7 +9,7 @@ alwaysApply: false
 This Cursor rule mirrors the `pgsql-coding` router skill and attaches to `.sql` files only; for SQL inside a `.go` or `.php` file, read the `pgsql-query` skill or the sibling the change needs. Two principles:
 
 - **Evidence beats reasoning.** A plan from `EXPLAIN (ANALYZE, BUFFERS)` decides whether an index or a rewrite helps. `squawk` decides whether a migration takes a dangerous lock. `plpgsql_check` finds PL/pgSQL errors. Run the tool; do not reason out what it decides.
-- **The floor is PostgreSQL 18.** PostgreSQL 19 additions are hints until the project's server runs 19. The router's `versions.md` reference lists what needs 17, 18 or 19.
+- **The floor is PostgreSQL 18.** PostgreSQL 19 additions are labelled "needs PostgreSQL 19"; use them only when the project's server runs 19. The router's `versions.md` reference lists what needs 17, 18 or 19.
 
 | Topic | Run (deterministic) | Skill |
 |---|---|---|
@@ -20,6 +20,7 @@ This Cursor rule mirrors the `pgsql-coding` router skill and attaches to `.sql` 
 | A slow query, reading a plan, planner statistics, `CREATE STATISTICS`, generic plans and `plan_cache_mode`, `pg_stat_statements`, `pg_stat_activity`, `auto_explain`, lock waits, bloat | `EXPLAIN (ANALYZE, BUFFERS)`; `pg_stat_statements` | `pgsql-performance` |
 | A migration file, `ALTER TABLE` on a live table, `CREATE INDEX CONCURRENTLY`, `REINDEX CONCURRENTLY`, `NOT VALID` and `VALIDATE`, `ALTER TYPE ... ADD VALUE`, lock timeouts, backfills | `squawk <migration files>` | `pgsql-migrations` |
 | `.squawk.toml`, adding SQL linting to a repository or CI | none | `/pgsql-lint-setup` |
+| Which server version a feature needs, or what to check before upgrading the server (a new major or minor release) | `SHOW server_version;`, then the release notes' migration section | the router's `versions.md` |
 
 ## Route, then load
 

@@ -1,6 +1,6 @@
 # Index maintenance and evidence
 
-Read when: a task asks which indexes are unused, duplicated, redundant or invalid, looks for foreign keys without an index, suspects index bloat or a stuck GIN pending list, follows an OS, glibc or ICU upgrade, or wants to test an index before creating it.
+Read when: a task asks which indexes are unused, duplicated, redundant or invalid, looks for foreign keys without an index, suspects index bloat or a stuck GIN pending list, follows an OS, glibc or ICU upgrade or a PostgreSQL update whose release notes ask for a `REINDEX`, or wants to test an index before creating it.
 
 Backstop: the catalog queries below; each runs read-only on PostgreSQL 18 (checked). Building and rebuilding indexes on a live table, including `CONCURRENTLY` and partitioned tables, belongs to `pgsql-migrations`.
 
@@ -12,7 +12,9 @@ Backstop: the catalog queries below; each runs read-only on PostgreSQL 18 (check
 - Foreign keys without an index
 - Bloat and the GIN pending list
 - Collation changes
-- What-if testing with HypoPG, then PostgreSQL 19 hints
+- Indexes a minor release asks to rebuild
+- What-if testing with HypoPG
+- Needs PostgreSQL 19, then changes on PostgreSQL 19
 
 ## Invalid indexes
 
@@ -96,6 +98,24 @@ WHERE c.contype = 'f'
 
 - **Reindex text indexes after the collation library changes.** An OS major upgrade (glibc) or a newer ICU can change sort order and "lead to corrupt indexes"; PostgreSQL warns "collation ... has version mismatch". Rebuild the affected objects with `REINDEX`, then run `ALTER COLLATION ... REFRESH VERSION` or `ALTER DATABASE ... REFRESH COLLATION VERSION`; that page gives a `pg_depend` query listing affected objects ([ALTER COLLATION](https://www.postgresql.org/docs/18/sql-altercollation.html)). After `pg_upgrade` to 18 on an ICU or builtin default provider, also reindex full-text and `pg_trgm` indexes ([18 release notes](https://www.postgresql.org/docs/18/release-18.html)).
 
+## Indexes a minor release asks to rebuild
+
+- **After a minor update, rebuild the indexes its release notes name.** A minor release that fixes an index bug says which indexes to `REINDEX`; the router's `versions.md` lists the current requests. The queries below find the two kinds the latest PG 18 minor release names: B-tree indexes on `bpchar` columns declared without a length, where deduplication is unsafe, and `gist_trgm_ops` indexes ([PG 18 minor release notes](https://www.postgresql.org/docs/18/release-18-7.html)). `char(n)` columns are not affected, and an expression index is not listed. Rebuild as `pgsql-migrations` describes.
+
+```sql
+SELECT DISTINCT i.indexrelid::regclass AS index_name
+FROM pg_index AS i
+JOIN pg_class AS c ON c.oid = i.indexrelid
+JOIN pg_am AS am ON am.oid = c.relam AND am.amname = 'btree'
+JOIN pg_attribute AS a ON a.attrelid = i.indrelid AND a.attnum = ANY (i.indkey::int2[])
+WHERE a.atttypid = 'bpchar'::regtype AND a.atttypmod = -1;
+
+SELECT DISTINCT i.indexrelid::regclass AS index_name
+FROM pg_index AS i
+JOIN pg_opclass AS opc ON opc.oid = ANY (i.indclass::oid[])
+WHERE opc.opcname = 'gist_trgm_ops';
+```
+
 ## What-if testing with HypoPG
 
 The HypoPG extension creates hypothetical indexes in the session's private memory, so a candidate costs nothing to try ([HypoPG usage](https://hypopg.readthedocs.io/en/latest/usage.html)). Only plain `EXPLAIN` sees them, never `EXPLAIN ANALYZE`; confirm a winner with a real build on a copy.
@@ -107,11 +127,20 @@ SELECT index_name, pg_size_pretty(hypopg_relation_size(indexrelid)) FROM hypopg_
 SELECT hypopg_reset();  -- hypopg_hide_index(oid) instead previews a plan without a real index
 ```
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
+
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `pg_stat_all_indexes` and `pg_stat_user_indexes` gain a `stats_reset` column, so an unused-index check can read the reset time per index ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
-- `REPACK` rewrites a table and all its indexes; `REPACK (CONCURRENTLY) ... USING INDEX` reorders rows by an index without blocking reads and writes, which can restore the physical order a BRIN index depends on ([REPACK](https://www.postgresql.org/docs/19/sql-repack.html)).
+- `REPACK` rewrites a table and all its indexes. `REPACK (CONCURRENTLY) ... USING INDEX` reorders rows by an index under `SHARE UPDATE EXCLUSIVE` and takes `ACCESS EXCLUSIVE` only to swap the files at the end. Rows written during the run are not reordered, so it restores the physical order a BRIN index depends on only for the rows present when it started ([REPACK](https://www.postgresql.org/docs/19/sql-repack.html)). Its limits are in `pgsql-migrations` (`lock-levels.md`).
 - Autovacuum can vacuum a table's indexes with parallel workers ([19 release notes](https://www.postgresql.org/docs/19/release-19.html)).
+
+## Changes on PostgreSQL 19
+
+These change what existing indexes return once the server runs 19, with no code change; act on them at the upgrade ([release notes 19, migration section](https://www.postgresql.org/docs/19/release-19.html#RELEASE-19-MIGRATION)).
+
+- **After `pg_upgrade` to 19 on an ICU or builtin locale provider, reindex full-text and `pg_trgm` indexes and recompute stored `tsvector` values.** They now classify characters with the database's locale provider instead of libc.
+- **Reindex indexes on the `fuzzystrmatch` functions after `pg_upgrade` to 19.** `soundex()`, `metaphone()`, `difference()` and `dmetaphone()` changed how they treat non-ASCII characters.
 
 ## Sources
 
@@ -128,6 +157,7 @@ SELECT hypopg_reset();  -- hypopg_hide_index(oid) instead previews a plan withou
 - PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27)
 - HypoPG usage: <https://hypopg.readthedocs.io/en/latest/usage.html> (checked 2026-10-27)
 - PostgreSQL wiki, Index Maintenance (query shapes): <https://wiki.postgresql.org/wiki/Index_Maintenance> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
-- REPACK (19): <https://www.postgresql.org/docs/19/sql-repack.html> (checked 2026-10-27)
-- Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27).
+- PostgreSQL 18.7 release notes (REINDEX of `bpchar` B-tree and `gist_trgm_ops` indexes): <https://www.postgresql.org/docs/18/release-18-7.html> (checked 2026-12-04)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-04)
+- REPACK (19): <https://www.postgresql.org/docs/19/sql-repack.html> (checked 2026-12-04)
+- Behaviour marked "checked" was run on PostgreSQL 18.6 (2026-10-27); the minor-release queries were run on 18.7 (2026-12-04).

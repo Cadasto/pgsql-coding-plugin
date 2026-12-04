@@ -12,7 +12,8 @@ Backstop: `pg_stat_statements` for the workload, `pg_stat_activity` with `pg_blo
 - Timeouts
 - Dead rows, vacuum and bloat
 - Connections
-- Newer in PostgreSQL 19 (hints)
+- Needs PostgreSQL 19
+- Changes on PostgreSQL 19
 - Sources
 
 ## Find the expensive statements
@@ -92,13 +93,19 @@ All default to `0`, disabled ([Client Connection Defaults](https://www.postgresq
 
 - **Fewer active connections can mean more throughput.** The PostgreSQL wiki attributes the drop past a point to contention for disk, memory, locks and CPU, and recommends a connection pool ([Number Of Database Connections](https://wiki.postgresql.org/wiki/Number_Of_Database_Connections), last edited 2014). Size the pool from measurement; pool settings for pgx and PDO are in `pgsql-query`.
 
-## Newer in PostgreSQL 19 (hints)
+## Needs PostgreSQL 19
 
-Release candidate only ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)):
+These need a server on 19; where the project runs 18, keep the PG 18 forms above ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
+
+- `pg_stat_statements` counts generic and custom plans.
+- Autovacuum can vacuum a table's indexes with parallel workers (`autovacuum_max_parallel_workers`, per-table `autovacuum_parallel_workers`), and orders tables by a score.
+
+## Changes on PostgreSQL 19
+
+These change what the server logs and reports once it runs 19, with no code change ([release notes 19](https://www.postgresql.org/docs/19/release-19.html)).
 
 - `log_lock_waits` is on by default.
-- `pg_stat_statements` groups `FETCH` statements of different sizes and counts generic and custom plans.
-- Autovacuum can use parallel workers (`autovacuum_max_parallel_workers`, per-table `autovacuum_parallel_workers`) and orders tables by a score.
+- `pg_stat_statements` groups `FETCH` statements of different sizes into one entry.
 
 ## Sources
 
@@ -114,4 +121,4 @@ Release candidate only ([release notes 19](https://www.postgresql.org/docs/19/re
 - Vacuuming settings: <https://www.postgresql.org/docs/18/runtime-config-vacuum.html> (checked 2026-10-27)
 - PostgreSQL 18 release notes: <https://www.postgresql.org/docs/18/release-18.html> (checked 2026-10-27)
 - PostgreSQL wiki, Number Of Database Connections: <https://wiki.postgresql.org/wiki/Number_Of_Database_Connections> (checked 2026-10-27)
-- PostgreSQL 19 release notes, as of 2026-10-09: <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-10-27)
+- PostgreSQL 19 release notes, final (19.0, 2026-11-19): <https://www.postgresql.org/docs/19/release-19.html> (checked 2026-12-04)

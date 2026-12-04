@@ -19,10 +19,10 @@ Detail lives in `docs/`; keep a one-line rule here and point to the doc that own
 
 ## Domain Context
 
-Guidance is grounded in sources read on 2026-10-27, not in memory:
+Guidance is grounded in sources read on 2026-10-27, and release status re-checked on 2026-12-03, not in memory:
 
-- **Version floor: PostgreSQL 18.** The latest minor that day was 18.6 (2026-08-13). PG 18 forms are written flat, with no fallback for older servers; the router's `versions.md` reference lists what needs 17, 18 or 19. — <https://www.postgresql.org/docs/18/release-18.html>
-- **PostgreSQL 19 is a release candidate** (RC 1, 2026-10-15; release notes "as of 2026-10-09"). Its additions appear only in `## Newer in PostgreSQL 19 (hints)` sections, never as rules, until it is released. — <https://www.postgresql.org/docs/19/release-19.html>
+- **Version floor: PostgreSQL 18.** The latest minor on 2026-12-03 was 18.7 (2026-11-12). PG 18 forms are written flat, with no fallback for older servers; the router's `versions.md` reference lists what needs 17, 18 or 19. — <https://www.postgresql.org/docs/18/release-18.html>
+- **PostgreSQL 19 was released on 2026-11-19**, and the floor stays at 18 (maintainer decision, 2026-12-03). Its additions appear only in `## Needs PostgreSQL 19` sections and the 19 table of `versions.md`, so they are never suggested to a project on 18; what changes with no code change once a server runs 19 is under `## Changes on PostgreSQL 19`. — <https://www.postgresql.org/docs/19/release-19.html>
 - **Primary sources**: the PostgreSQL 18 manual (<https://www.postgresql.org/docs/18/index.html>), the release notes, and the PostgreSQL wiki's "Don't Do This" (<https://wiki.postgresql.org/wiki/Don%27t_Do_This>). Driver rules cite pgx v5 (<https://pkg.go.dev/github.com/jackc/pgx/v5>) and the PHP manual (<https://www.php.net/manual/en/ref.pdo-pgsql.php>).
 - **Enforcing tools**: `EXPLAIN (ANALYZE, BUFFERS)` for plans, `squawk` for migration safety (<https://squawkhq.com/docs/rules>), `plpgsql_check` for PL/pgSQL (<https://github.com/okbob/plpgsql_check>). A rule a tool decides is a command, not a paragraph.
 - **Expert sources** (Use The Index, Luke; Cybertec; depesz; pganalyze) explain *why*; the rule itself cites a primary source.
@@ -34,10 +34,10 @@ When a recommendation derives from a source, attribute it and distinguish cited 
 
 ### Refreshing a dated fact
 
-The version facts above are copied into the README, the router and its `versions.md`, the Cursor rule, the session-start banner, the agent, and every skill's PG 19 hints. When one changes, re-read the source, then list every copy:
+The version facts above are copied into the README, the router and its `versions.md`, the Cursor rule, the session-start banner, the agent, and every skill's `## Needs PostgreSQL 19` and `## Changes on PostgreSQL 19` sections. When one changes, re-read the source, then list every copy:
 
 ```bash
-grep -rnE 'PostgreSQL 1[89]|PG 1[89]|18\.[0-9]+|RC 1|2026-10-(09|15|27)|floor' --exclude-dir=.git --exclude-dir=evals --exclude=CHANGELOG.md .
+grep -rnE 'PostgreSQL 1[89]|PG 1[89]|1[89]\.[0-9]+|2026-1[12]-[0-9]{2}|floor' --exclude-dir=.git --exclude-dir=evals --exclude=CHANGELOG.md .
 ```
 
 Keep release numbers and "checked" dates in `## Sources` sections, `versions.md` and this file, not in rule text. Leave released CHANGELOG sections as they are.
