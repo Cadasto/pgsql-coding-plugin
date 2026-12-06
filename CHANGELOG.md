@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
 ### Added
 - Skills: `pgsql-indexing` `maintenance.md` lists the indexes PostgreSQL 18.7 asks to reindex (`bpchar` B-tree, `gist_trgm_ops`); `versions.md` records the 18.7 `ON CONFLICT` behaviour changes.
 - Skills: `pgsql-query` `writes.md` shows get-or-create with `ON CONFLICT DO SELECT` and its required clauses (PostgreSQL 19).

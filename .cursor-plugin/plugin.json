@@ -1,6 +1,6 @@
 {
   "name": "pgsql-coding",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "PostgreSQL coding standards for AI assistants: queries, jsonb, schema, indexing, performance analysis, safe migrations. PostgreSQL 18 and later.",
   "author": {
     "name": "Cadasto B.V.",
